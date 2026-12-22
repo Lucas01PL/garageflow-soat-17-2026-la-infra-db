@@ -1,0 +1,19 @@
+# Copy to terraform.tfvars locally and fill with outputs from the general
+# infrastructure deployment. Never commit the filled terraform.tfvars file.
+aws_region = "us-east-1"
+
+vpc_id = "vpc-REPLACE_WITH_GENERAL_INFRA_OUTPUT"
+
+private_subnet_ids = [
+  "subnet-REPLACE_WITH_PRIVATE_SUBNET_IN_AZ_1",
+  "subnet-REPLACE_WITH_PRIVATE_SUBNET_IN_AZ_2"
+]
+
+application_security_group_id = "sg-REPLACE_WITH_EKS_APPLICATION_OR_NODE_SG"
+
+# Use a currently supported exact RDS PostgreSQL engine version in this region.
+postgres_major_version  = "REPLACE_WITH_TWO_DIGIT_MAJOR"
+postgres_engine_version = "REPLACE_WITH_SUPPORTED_EXACT_VERSION"
+
+# The password is generated and stored by RDS in Secrets Manager.
+master_username = "garageflow_admin"
