@@ -4,7 +4,7 @@ provider "aws" {
   default_tags {
     tags = {
       Project     = "garageflow"
-      Environment = "prod-poc"
+      Environment = "prod"
       ManagedBy   = "Terraform"
     }
   }
@@ -13,7 +13,7 @@ provider "aws" {
 module "postgresql" {
   source = "../../modules/postgresql-rds"
 
-  identifier                    = "garageflow-prod-poc-postgresql"
+  identifier                    = "garageflow-prod-postgresql"
   vpc_id                        = var.vpc_id
   private_subnet_ids            = var.private_subnet_ids
   application_security_group_id = var.application_security_group_id
@@ -31,7 +31,7 @@ module "postgresql" {
   final_snapshot_identifier = null
 
   tags = {
-    Environment = "prod-poc"
+    Environment = "prod"
     Lifecycle   = "ephemeral"
   }
 }

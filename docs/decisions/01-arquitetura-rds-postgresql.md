@@ -33,7 +33,7 @@ As diretrizes abaixo orientam o código Terraform da POC:
 | Ambiente | Disponibilidade | Retenção e ciclo de vida |
 | --- | --- | --- |
 | Desenvolvimento (`dev`) | Single-AZ | Sem backup automatizado ou snapshot final; deletion protection desabilitada. Criar para a demonstração/teste e executar `terraform destroy` ao final. |
-| Produção da POC (`prod-poc`) | Single-AZ | Mesma política efêmera de `dev`; este ambiente não é produção persistente e não oferece alta disponibilidade nem recuperação de dados. |
+| Produção (`prod`) | Single-AZ | Mesma política efêmera de `dev`; este ambiente não é produção persistente e não oferece alta disponibilidade nem recuperação de dados. |
 
 Os dados PostgreSQL não precisam sobreviver ao período diário de demonstração. O `destroy` dos roots de ambiente remove o RDS sem snapshot final. A senha mestra gerenciada pelo RDS também não deve ser reutilizada fora do ciclo de vida do banco.
 
@@ -54,7 +54,7 @@ Para uma futura produção persistente, reavaliar Multi-AZ, retenção de backup
 
 1. Criar o bucket S3 de state pelo root bootstrap local, migrar esse state para uma key bootstrap dedicada e manter o bucket fora do ciclo `destroy` dos bancos.
 2. Aplicar primeiro o repositório geral da aplicação e obter VPC, IDs de subnets privadas do banco em pelo menos duas AZs e o SG de origem autorizado.
-3. Preencher `tfvars` locais (ignorados pelo Git) e aplicar um root RDS por vez. O bucket S3 contém keys de state distintas para `dev` e `prod-poc`.
+3. Preencher `tfvars` locais (ignorados pelo Git) e aplicar um root RDS por vez. O bucket S3 contém keys de state distintas para `dev` e `prod`.
 4. Ao final da demonstração, executar `terraform destroy` somente no root do ambiente de banco. Não executar destroy no state geral nem no bucket de state.
 5. O módulo valida que as subnets pertencem à VPC, cobrem ao menos duas AZs e não possuem rota direta para Internet Gateway. A VPC atualmente observada no projeto da aplicação só possui subnets públicas; o RDS não poderá ser aplicado até a infraestrutura geral fornecer subnets privadas adequadas.
 6. Atualizar posteriormente CI/CD, Docker Compose e manifests/configuração da aplicação para PostgreSQL.

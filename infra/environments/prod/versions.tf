@@ -9,7 +9,7 @@ terraform {
   }
 
   backend "s3" {
-    key          = "garageflow/database/poc-prod/terraform.tfstate"
+    key          = "garageflow/database/prod/terraform.tfstate"
     region       = "us-east-1"
     encrypt      = true
     use_lockfile = true
