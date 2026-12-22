@@ -1,0 +1,20 @@
+/.idea/
+
+# Terraform working directories and local state
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+
+# Local backend and variable files
+infra/backend.s3.hcl
+infra/bootstrap/state-bucket/backend.s3.tf
+**/terraform.tfvars
+**/*.auto.tfvars
+**/*.auto.tfvars.json
+
+# Terraform CLI local configuration
+.terraformrc
+terraform.rc
