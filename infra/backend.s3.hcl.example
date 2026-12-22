@@ -1,0 +1,3 @@
+# Copy to infra/backend.s3.hcl and replace the bucket name after bootstrap.
+# Keep this local file out of version control.
+bucket = "REPLACE_WITH_CREATED_STATE_BUCKET"

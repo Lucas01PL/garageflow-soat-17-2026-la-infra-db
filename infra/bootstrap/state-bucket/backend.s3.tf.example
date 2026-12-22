@@ -1,0 +1,12 @@
+# Activate only after the bucket exists:
+# 1. Copy this file to backend.s3.tf (ignored by Git).
+# 2. Configure infra/backend.s3.hcl with the bucket name.
+# 3. Run terraform init -migrate-state -backend-config=../../backend.s3.hcl.
+terraform {
+  backend "s3" {
+    key          = "garageflow/terraform-bootstrap/state-bucket.tfstate"
+    region       = "us-east-1"
+    encrypt      = true
+    use_lockfile = true
+  }
+}

@@ -1,0 +1,8 @@
+# Copy to terraform.tfvars locally. The bucket name must be globally unique.
+aws_region       = "us-east-1"
+state_bucket_name = "REPLACE_WITH_GLOBALLY_UNIQUE_BUCKET_NAME"
+
+tags = {
+  Project     = "garageflow"
+  Environment = "shared"
+}
